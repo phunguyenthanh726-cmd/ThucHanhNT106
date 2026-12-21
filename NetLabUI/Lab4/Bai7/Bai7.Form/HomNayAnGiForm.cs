@@ -15,9 +15,11 @@ namespace NetLabUI.Lab4.Bai7
         public HomNayAnGiForm()
         {
             InitializeComponent();
+            cboPage.SelectedIndex = 0;
+            cboPageSize.SelectedIndex = 0;
         }
 
-        private void btnRandomDish_Click(object? sender, EventArgs e)
+        private async void btnRandomDish_Click(object? sender, EventArgs e)
         {
             // TODO: Chọn ngẫu nhiên 1 món ăn từ tab hiện tại (All hoặc Tôi đóng góp) và hiển thị RandomDishDialog
         }
@@ -25,9 +27,13 @@ namespace NetLabUI.Lab4.Bai7
         private void btnAddDish_Click(object? sender, EventArgs e)
         {
             // TODO: Mở AddDishForm để thêm món ăn mới (cần đăng nhập có JWT token)
-        }
 
-        private async void btnRefresh_Click(object? sender, EventArgs e)
+        }
+        private async void btnRefresh_Click(object? sender,EventArgs e)
+        {
+            await LoadDishesAsync();
+        }
+        private async Task LoadDishesAsync()
         {
             // TODO: Gọi API tải lại danh sách món ăn theo trang và tab hiện tại
             string url;
@@ -152,9 +158,16 @@ namespace NetLabUI.Lab4.Bai7
             // TODO: Xóa JWT token hiện tại và cập nhật giao diện về trạng thái chưa đăng nhập
         }
 
-        private void tabDishes_SelectedIndexChanged(object? sender, EventArgs e)
+        private async void tabDishes_SelectedIndexChanged(object? sender, EventArgs e)
         {
             // TODO: Tải dữ liệu tương ứng khi chuyển giữa tab Tất cả cộng đồng và Tôi đóng góp
+            if (string.IsNullOrWhiteSpace(accessToken))
+            {
+                return;
+            }
+            cboPage.SelectedIndex = 0;
+            cboPageSize.SelectedIndex = 0;
+            await LoadDishesAsync();
         }
 
         private void btnPrevPage_Click(object? sender, EventArgs e)
