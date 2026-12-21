@@ -560,6 +560,7 @@ namespace NetLabUI.Lab4.Bai7
             cboPage.Size = new Size(52, 26);
             cboPage.TabIndex = 9;
             cboPage.SelectedIndexChanged += cboPage_SelectedIndexChanged;
+            cboPage.SelectionChangeCommitted += cboPage_SelectionChangeCommitted;
             // 
             // btnNextPage
             // 

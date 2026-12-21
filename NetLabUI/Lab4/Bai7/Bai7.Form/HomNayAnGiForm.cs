@@ -8,10 +8,10 @@ namespace NetLabUI.Lab4.Bai7
 {
     public partial class HomNayAnGiForm : Form
     {
-        string username;
-        string password;
-        string? accessToken=string.Empty;
-        private readonly HttpClient httpClient_=new HttpClient();
+        string? username;
+        string? password;
+        string? accessToken = string.Empty;
+        private readonly HttpClient httpClient_ = new HttpClient();
         public HomNayAnGiForm()
         {
             InitializeComponent();
@@ -29,7 +29,7 @@ namespace NetLabUI.Lab4.Bai7
             // TODO: Mở AddDishForm để thêm món ăn mới (cần đăng nhập có JWT token)
 
         }
-        private async void btnRefresh_Click(object? sender,EventArgs e)
+        private async void btnRefresh_Click(object? sender, EventArgs e)
         {
             await LoadDishesAsync();
         }
@@ -38,7 +38,7 @@ namespace NetLabUI.Lab4.Bai7
             // TODO: Gọi API tải lại danh sách món ăn theo trang và tab hiện tại
             if (accessToken == string.Empty)
             {
-                AntdUI.Message.error(this,"Bạn chưa đăng nhập, vui lòng đăng nhập để mở khóa chức năng");
+                AntdUI.Message.error(this, "Bạn chưa đăng nhập, vui lòng đăng nhập để mở khóa chức năng");
                 return;
             }
             string url;
@@ -54,7 +54,7 @@ namespace NetLabUI.Lab4.Bai7
                 targetPanel = flpMyDishes;
             }
             httpClient_.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
-            if(!int.TryParse(cboPage.Text, out int current))
+            if (!int.TryParse(cboPage.Text, out int current))
             {
                 AntdUI.Message.error(this, "Vui lòng chọn số trang!");
                 return;
@@ -66,10 +66,10 @@ namespace NetLabUI.Lab4.Bai7
             }
             JsonObject? jsonObject = new JsonObject()
             {
-                ["current"] =current,
-                ["pageSize"] = pageSize 
+                ["current"] = current,
+                ["pageSize"] = pageSize
             };
-            string jsonString = jsonObject.ToJsonString(new JsonSerializerOptions {  WriteIndented=true } );
+            string jsonString = jsonObject.ToJsonString(new JsonSerializerOptions { WriteIndented = true });
             using StringContent content = new StringContent(jsonString, System.Text.Encoding.UTF8, "application/json");
             using HttpResponseMessage response = await httpClient_.PostAsync(url, content);
             string rawJson = await response.Content.ReadAsStringAsync();
@@ -81,7 +81,7 @@ namespace NetLabUI.Lab4.Bai7
             }
 
             List<DishModel>? list = result.data;
-            if(list == null)
+            if (list == null)
             {
                 AntdUI.Message.error(this, "Không đọc được dữ liệu!");
                 return;
@@ -92,7 +92,7 @@ namespace NetLabUI.Lab4.Bai7
             }
             foreach (DishModel dish in list)
             {
-                DishCardControl dishCard= new DishCardControl();
+                DishCardControl dishCard = new DishCardControl();
                 dishCard.lblDishName.Text = dish.name;
                 dishCard.lblPrice.Text = dish.price.ToString("N0") + "VNĐ";
                 dishCard.lblAddress.Text = dish.address;
@@ -103,27 +103,44 @@ namespace NetLabUI.Lab4.Bai7
                 }
                 targetPanel.Controls.Add(dishCard);
             }
-            int? total = result.pageInfo.total;
-            int totalPages = (int)Math.Ceiling((double)total/pageSize);
+            int? total = result?.pageInfo?.total;
+            if (total == null)
+            {
+                return;
+            }
+            int totalPages = Math.Max(1, (int)Math.Ceiling((double)total / pageSize));
             cboPage.Items.Clear();
-            for(int i = 1; i <= totalPages; i++)
+            for (int i = 1; i <= totalPages; i++)
             {
                 cboPage.Items.Add(i.ToString());
             }
-            cboPage.SelectedIndex = 0;
+            cboPage.SelectedIndex = current - 1;
+            if (cboPage.Items.Count > 0)
+            {
+                btnPrevPage.Enabled = true;
+            }
+            else
+            {
+                btnPrevPage.Enabled = false;
+            }
+            if (cboPage.SelectedIndex == totalPages - 1)
+            {
+                btnNextPage.Enabled = false;
+            }
+            else
+            {
+                btnNextPage.Enabled = true;
+            }
         }
-
-       
-
         private async void btnOpenLogin_Click(object? sender, EventArgs e)
         {
             // TODO: Mở LoginForm để đăng nhập lấy JWT token
             using (LoginForm logForm = new LoginForm())
             {
-                if (logForm.ShowDialog()==DialogResult.OK)
+                if (logForm.ShowDialog() == DialogResult.OK)
                 {
                     //Update UI 
-                   UpdateAuthUI(true, logForm.username);
+                    UpdateAuthUI(true, logForm.username);
                     accessToken = logForm.AccessToken;
                     await LoadDishesAsync();
                 }
@@ -133,13 +150,13 @@ namespace NetLabUI.Lab4.Bai7
         private async void btnOpenSignUp_Click(object? sender, EventArgs e)
         {
             // TODO: Mở SignUpForm để tạo tài khoản mới
-            using (SignUpForm sUF = new SignUpForm())
+            using (SignUpForm? sUF = new SignUpForm())
             {
-                if(sUF.ShowDialog() == DialogResult.OK)
+                if (sUF.ShowDialog() == DialogResult.OK)
                 {
-                    using (LoginForm lgF = new LoginForm(sUF.userName, sUF.password))
+                    using (LoginForm? lgF = new LoginForm(sUF?.userName, sUF?.password))
                     {
-                        if(lgF.ShowDialog() == DialogResult.OK)
+                        if (lgF.ShowDialog() == DialogResult.OK)
                         {
                             //Update Login Status
                             UpdateAuthUI(true, lgF.username);
@@ -156,9 +173,9 @@ namespace NetLabUI.Lab4.Bai7
         private void btnViewProfile_Click(object? sender, EventArgs e)
         {
             // TODO: Mở UserProfileForm (Bài 6) hiển thị thông tin từ GET /api/v1/user/me
-            using(UserProfileForm userProfileForm = new UserProfileForm(accessToken))
+            using (UserProfileForm userProfileForm = new UserProfileForm(accessToken))
             {
-                if(userProfileForm.ShowDialog()==DialogResult.OK)
+                if (userProfileForm.ShowDialog() == DialogResult.OK)
                 {
 
                 }
@@ -182,14 +199,18 @@ namespace NetLabUI.Lab4.Bai7
             await LoadDishesAsync();
         }
 
-        private void btnPrevPage_Click(object? sender, EventArgs e)
+        private async void btnPrevPage_Click(object? sender, EventArgs e)
         {
             // TODO: Giảm trang hiện tại trong cboPage và gọi lại API danh sách món ăn
+            cboPage.SelectedIndex--;
+            await LoadDishesAsync();
         }
 
-        private void btnNextPage_Click(object? sender, EventArgs e)
+        private async void btnNextPage_Click(object? sender, EventArgs e)
         {
             // TODO: Tăng trang hiện tại trong cboPage và gọi lại API danh sách món ăn
+            cboPage.SelectedIndex++;
+            await LoadDishesAsync();
         }
 
         private void cboPage_SelectedIndexChanged(object? sender, EventArgs e)
@@ -211,8 +232,6 @@ namespace NetLabUI.Lab4.Bai7
                     : $"● Đã đăng nhập: {username}";
                 lblAuthStatus.BackColor = Color.FromArgb(237, 249, 233);
                 lblAuthStatus.ForeColor = Color.FromArgb(43, 138, 62);
-
-                
                 btnOpenSignUp.Visible = false;
                 //btnAddMonAn.Enabled = true;
             }
@@ -232,6 +251,11 @@ namespace NetLabUI.Lab4.Bai7
                 btnOpenSignUp.Visible = true;
                 //btnAddMonAn.Enabled = false;
             }
+        }
+
+        private async void cboPage_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            await LoadDishesAsync();
         }
     }
 }
