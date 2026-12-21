@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Bai7.Server/Bai7.Server.csproj" Id="ee82df81-54f0-4856-bacf-2f199a9875f9" />
+  <Project Path="NetLabUI/NetLabUI.csproj" />
+</Solution>

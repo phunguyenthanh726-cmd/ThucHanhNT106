@@ -1,0 +1,188 @@
+{
+  "NextUserId": 10,
+  "NextDishId": 13,
+  "Users": [
+    {
+      "Id": 1,
+      "Username": "admin",
+      "Email": "admin@uit.edu.vn",
+      "EmailVerified": true,
+      "PasswordHash": "/fFry/ul7n65rS1sDCPqFTzn3IW9uqCeMjRWQ\u002B9Fuwk=",
+      "PasswordSalt": "xXBUIwWoCKD16WEmq7HUaQ==",
+      "FirstName": "Admin",
+      "LastName": "NT106",
+      "Avatar": null,
+      "Sex": 0,
+      "Birthday": "1998-01-15",
+      "Language": "vi",
+      "Phone": "0900000001",
+      "PhoneVerified": true,
+      "IsActive": true,
+      "IsSuperuser": true
+    },
+    {
+      "Id": 2,
+      "Username": "student",
+      "Email": "student@gm.uit.edu.vn",
+      "EmailVerified": true,
+      "PasswordHash": "6aP/vL4c5v/ZGdqfkEeka9tHXCiqov5P7nbcA5Ec4ng=",
+      "PasswordSalt": "hcj1ZnLOE72nbCB8ecP\u002BZQ==",
+      "FirstName": "An",
+      "LastName": "Nguy\u1EC5n V\u0103n",
+      "Avatar": null,
+      "Sex": 0,
+      "Birthday": "2004-05-20",
+      "Language": "vi",
+      "Phone": "0912345678",
+      "PhoneVerified": true,
+      "IsActive": true,
+      "IsSuperuser": false
+    },
+    {
+      "Id": 3,
+      "Username": "linhuit",
+      "Email": "linh@gm.uit.edu.vn",
+      "EmailVerified": true,
+      "PasswordHash": "GyrZPu1JtBs/\u002BDzRaDtkRQtvJoUKMvY6\u002Blgb7Kg6Ip8=",
+      "PasswordSalt": "9OA6X6/72t08wq5ITlWf7w==",
+      "FirstName": "Linh",
+      "LastName": "Tr\u1EA7n Th\u1ECB",
+      "Avatar": null,
+      "Sex": 1,
+      "Birthday": "2004-09-12",
+      "Language": "vi",
+      "Phone": "0987654321",
+      "PhoneVerified": true,
+      "IsActive": true,
+      "IsSuperuser": false
+    },
+    {
+      "Id": 9,
+      "Username": "phunguyenthanh726",
+      "Email": "phunguyenthanh726@gmail.com",
+      "EmailVerified": false,
+      "PasswordHash": "tlJ8OtpKhn3LlpLXqJ7qeA02JwkEK9IuFCRPqE5ppjc=",
+      "PasswordSalt": "U1tRUK3ZlQZEfQvU633owQ==",
+      "FirstName": "Phu",
+      "LastName": "Nguyen",
+      "Avatar": null,
+      "Sex": 0,
+      "Birthday": "2007-06-24",
+      "Language": "vi",
+      "Phone": "0949605187",
+      "PhoneVerified": false,
+      "IsActive": true,
+      "IsSuperuser": false
+    }
+  ],
+  "Dishes": [
+    {
+      "Id": 1,
+      "TenMonAn": "Ph\u1EDF B\u00F2 T\u00E1i N\u1EA1m",
+      "Gia": 50000,
+      "MoTa": "N\u01B0\u1EDBc d\u00F9ng ninh x\u01B0\u01A1ng b\u00F2 12 gi\u1EDD, \u0103n k\u00E8m th\u1ECBt t\u00E1i, n\u1EA1m gi\u00F2n v\u00E0 rau qu\u1EBF.",
+      "HinhAnh": "/images/pho-bo.png",
+      "DiaChi": "C\u1ED5ng sau \u0110H CNTT, Th\u1EE7 \u0110\u1EE9c",
+      "NguoiDongGop": "admin"
+    },
+    {
+      "Id": 2,
+      "TenMonAn": "B\u00FAn B\u00F2 Hu\u1EBF",
+      "Gia": 45000,
+      "MoTa": "\u0110\u1EADm v\u1ECB s\u1EA3 \u1EDBt v\u00E0 m\u1EAFm ru\u1ED1c Hu\u1EBF, \u0111\u1EA7y \u0111\u1EE7 ch\u1EA3 cua, n\u1EA1m b\u00F2 v\u00E0 huy\u1EBFt.",
+      "HinhAnh": "/images/bun-bo-hue.png",
+      "DiaChi": "Khu ph\u1ED1 6, Linh Trung, Th\u1EE7 \u0110\u1EE9c",
+      "NguoiDongGop": "student"
+    },
+    {
+      "Id": 3,
+      "TenMonAn": "C\u01A1m T\u1EA5m S\u01B0\u1EDDn B\u00EC",
+      "Gia": 40000,
+      "MoTa": "S\u01B0\u1EDDn n\u01B0\u1EDBng m\u1EADt ong th\u01A1m l\u1EEBng, b\u00EC th\u00EDnh, ch\u1EA3 tr\u1EE9ng v\u00E0 n\u01B0\u1EDBc m\u1EAFm k\u1EB9o.",
+      "HinhAnh": "/images/com-tam.png",
+      "DiaChi": "\u0110\u01B0\u1EDDng V\u00F5 V\u0103n Ng\u00E2n, Th\u1EE7 \u0110\u1EE9c",
+      "NguoiDongGop": "linhuit"
+    },
+    {
+      "Id": 4,
+      "TenMonAn": "B\u00E1nh M\u00EC Th\u1ECBt N\u01B0\u1EDBng",
+      "Gia": 25000,
+      "MoTa": "B\u00E1nh m\u00EC gi\u00F2n r\u1EE5m, th\u1ECBt n\u01B0\u1EDBng than hoa, \u0111\u1ED3 chua v\u00E0 s\u1ED1t b\u01A1 tr\u1EE9ng.",
+      "HinhAnh": "/images/banh-mi.png",
+      "DiaChi": "Ng\u00E3 t\u01B0 Th\u1EE7 \u0110\u1EE9c",
+      "NguoiDongGop": "student"
+    },
+    {
+      "Id": 5,
+      "TenMonAn": "H\u1EE7 Ti\u1EBFu Nam Vang",
+      "Gia": 45000,
+      "MoTa": "T\u00F4m t\u01B0\u01A1i, th\u1ECBt b\u1EB1m, gan, tr\u1EE9ng c\u00FAt c\u00F9ng n\u01B0\u1EDBc l\u00E8o ng\u1ECDt thanh.",
+      "HinhAnh": "/images/hu-tieu.png",
+      "DiaChi": "\u0110\u01B0\u1EDDng Ho\u00E0ng Di\u1EC7u 2, Th\u1EE7 \u0110\u1EE9c",
+      "NguoiDongGop": "admin"
+    },
+    {
+      "Id": 6,
+      "TenMonAn": "B\u00FAn Th\u1ECBt N\u01B0\u1EDBng",
+      "Gia": 38000,
+      "MoTa": "Th\u1ECBt heo n\u01B0\u1EDBng s\u1EA3, ch\u1EA3 gi\u00F2 gi\u00F2n, \u0111\u1EADu ph\u1ED9ng rang v\u00E0 rau s\u1ED1ng t\u01B0\u01A1i.",
+      "HinhAnh": "/images/bun-thit-nuong.png",
+      "DiaChi": "KTX Khu B, \u0110HQG-HCM",
+      "NguoiDongGop": "linhuit"
+    },
+    {
+      "Id": 7,
+      "TenMonAn": "B\u00E1nh X\u00E8o Mi\u1EC1n T\u00E2y",
+      "Gia": 55000,
+      "MoTa": "V\u1ECF b\u00E1nh v\u00E0ng gi\u00F2n b\u00E9o c\u1ED1t d\u1EEBa, nh\u00E2n t\u00F4m th\u1ECBt gi\u00E1 \u0111\u1ED7, cu\u1ED1n c\u1EA3i b\u1EB9 xanh.",
+      "HinhAnh": "/images/banh-xeo.png",
+      "DiaChi": "\u0110\u01B0\u1EDDng T\u00F4 V\u0129nh Di\u1EC7n, D\u0129 An",
+      "NguoiDongGop": "admin"
+    },
+    {
+      "Id": 8,
+      "TenMonAn": "M\u00EC Qu\u1EA3ng G\u00E0",
+      "Gia": 42000,
+      "MoTa": "S\u1EE3i m\u00EC v\u00E0ng \u0111\u1EB7c tr\u01B0ng, g\u00E0 ta kho ngh\u1EC7, b\u00E1nh tr\u00E1ng m\u00E8 v\u00E0 \u0111\u1EADu ph\u1ED9ng.",
+      "HinhAnh": "/images/mi-quang.png",
+      "DiaChi": "L\u00E0ng \u0110\u1EA1i h\u1ECDc, Th\u1EE7 \u0110\u1EE9c",
+      "NguoiDongGop": "student"
+    },
+    {
+      "Id": 9,
+      "TenMonAn": "G\u1ECFi Cu\u1ED1n T\u00F4m Th\u1ECBt",
+      "Gia": 30000,
+      "MoTa": "Cu\u1ED1n t\u01B0\u01A1i thanh m\u00E1t v\u1EDBi t\u00F4m, th\u1ECBt lu\u1ED9c, b\u00FAn, h\u1EB9 ch\u1EA5m t\u01B0\u01A1ng \u0111en.",
+      "HinhAnh": "/images/goi-cuon.png",
+      "DiaChi": "Nh\u00E0 v\u0103n h\u00F3a Sinh vi\u00EAn, \u0110HQG",
+      "NguoiDongGop": "linhuit"
+    },
+    {
+      "Id": 10,
+      "TenMonAn": "B\u00FAn Ch\u1EA3 H\u00E0 N\u1ED9i",
+      "Gia": 48000,
+      "MoTa": "Ch\u1EA3 vi\u00EAn v\u00E0 ch\u1EA3 mi\u1EBFng n\u01B0\u1EDBng than, n\u01B0\u1EDBc m\u1EAFm chua ng\u1ECDt \u0111u \u0111\u1EE7 xanh.",
+      "HinhAnh": "/images/bun-cha.png",
+      "DiaChi": "\u0110\u01B0\u1EDDng Kha V\u1EA1n C\u00E2n, Th\u1EE7 \u0110\u1EE9c",
+      "NguoiDongGop": "admin"
+    },
+    {
+      "Id": 11,
+      "TenMonAn": "Cao L\u1EA7u H\u1ED9i An",
+      "Gia": 45000,
+      "MoTa": "S\u1EE3i cao l\u1EA7u dai gi\u00F2n, th\u1ECBt x\u00E1 x\u00EDu \u0111\u1EADm \u0111\u00E0, t\u00F3p m\u1EE1 v\u00E0 rau \u0111\u1EAFng.",
+      "HinhAnh": "/images/cao-lau.png",
+      "DiaChi": "\u0110\u01B0\u1EDDng L\u00EA V\u0103n Vi\u1EC7t, TP. Th\u1EE7 \u0110\u1EE9c",
+      "NguoiDongGop": "student"
+    },
+    {
+      "Id": 12,
+      "TenMonAn": "Ch\u1EA3 Gi\u00F2 R\u1EBF",
+      "Gia": 35000,
+      "MoTa": "V\u1ECF b\u00E1nh r\u1EBF chi\u00EAn gi\u00F2n tan, nh\u00E2n khoai m\u00F4n th\u1ECBt b\u1EB1m n\u1EA5m m\u00E8o.",
+      "HinhAnh": "/images/cha-gio.png",
+      "DiaChi": "\u0110\u01B0\u1EDDng \u0110\u1EB7ng V\u0103n Bi, Th\u1EE7 \u0110\u1EE9c",
+      "NguoiDongGop": "linhuit"
+    }
+  ]
+}

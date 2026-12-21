@@ -1,0 +1,81 @@
+@Bai7.Server_HostAddress = http://localhost:5194
+@Token = PASTE_ACCESS_TOKEN_HERE
+
+### 1. Xem OpenAPI spec
+GET {{Bai7.Server_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+### 2. Đăng nhập (Bài 5 — multipart/form-data)
+POST {{Bai7.Server_HostAddress}}/auth/token
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="username"
+
+student
+--boundary
+Content-Disposition: form-data; name="password"
+
+123456
+--boundary--
+
+### 3. Đăng ký tài khoản mới
+POST {{Bai7.Server_HostAddress}}/api/v1/user/signup
+Content-Type: application/json
+
+{
+  "username": "sinhvien01",
+  "email": "sinhvien01@gm.uit.edu.vn",
+  "password": "password123",
+  "first_name": "Bình",
+  "last_name": "Trần Văn",
+  "sex": 0,
+  "birthday": "2004-08-15",
+  "language": "vi",
+  "phone": "0909123456"
+}
+
+### 4. Xem thông tin người dùng hiện tại (Bài 6)
+GET {{Bai7.Server_HostAddress}}/api/v1/user/me
+Authorization: Bearer {{Token}}
+
+### 5. Lấy danh sách tất cả món ăn (phân trang)
+POST {{Bai7.Server_HostAddress}}/api/v1/monan/all
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "current": 1,
+  "pageSize": 5
+}
+
+### 6. Lấy danh sách món ăn do tôi đóng góp (phân trang)
+POST {{Bai7.Server_HostAddress}}/api/v1/monan/my-dishes
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "current": 1,
+  "pageSize": 5
+}
+
+### 7. Lấy chi tiết 1 món ăn theo ID
+GET {{Bai7.Server_HostAddress}}/api/v1/monan/1
+Authorization: Bearer {{Token}}
+
+### 8. Thêm món ăn mới
+POST {{Bai7.Server_HostAddress}}/api/v1/monan/add
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "ten_mon_an": "Bún Đậu Mắm Tôm",
+  "gia": 45000,
+  "mo_ta": "Đậu chiên giòn, chả cốm, thịt luộc và mắm tôm đánh bông.",
+  "hinh_anh": "/images/bun-cha.png",
+  "dia_chi": "Làng Đại học, Thủ Đức"
+}
+
+### 9. Xóa món ăn theo ID (chỉ người đóng góp hoặc admin)
+DELETE {{Bai7.Server_HostAddress}}/api/v1/monan/13
+Authorization: Bearer {{Token}}
