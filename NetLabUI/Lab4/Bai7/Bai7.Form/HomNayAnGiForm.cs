@@ -15,8 +15,8 @@ namespace NetLabUI.Lab4.Bai7
         public HomNayAnGiForm()
         {
             InitializeComponent();
-            cboPage.SelectedIndex = 0;
             cboPageSize.SelectedIndex = 0;
+            cboPage.SelectedIndex = 0;
         }
 
         private async void btnRandomDish_Click(object? sender, EventArgs e)
@@ -36,6 +36,11 @@ namespace NetLabUI.Lab4.Bai7
         private async Task LoadDishesAsync()
         {
             // TODO: Gọi API tải lại danh sách món ăn theo trang và tab hiện tại
+            if (accessToken == string.Empty)
+            {
+                AntdUI.Message.error(this,"Bạn chưa đăng nhập, vui lòng đăng nhập để mở khóa chức năng");
+                return;
+            }
             string url;
             FlowLayoutPanel targetPanel;
             if (tabDishes.SelectedTab == tpAllDishes)
@@ -62,15 +67,12 @@ namespace NetLabUI.Lab4.Bai7
             JsonObject? jsonObject = new JsonObject()
             {
                 ["current"] =current,
-                ["pageSize"] = pageSize
+                ["pageSize"] = pageSize 
             };
             string jsonString = jsonObject.ToJsonString(new JsonSerializerOptions {  WriteIndented=true } );
             using StringContent content = new StringContent(jsonString, System.Text.Encoding.UTF8, "application/json");
             using HttpResponseMessage response = await httpClient_.PostAsync(url, content);
             string rawJson = await response.Content.ReadAsStringAsync();
-
-
-
             ListDishModelResponse? result = JsonSerializer.Deserialize<ListDishModelResponse>(rawJson);
             if (result == null)
             {
@@ -101,11 +103,19 @@ namespace NetLabUI.Lab4.Bai7
                 }
                 targetPanel.Controls.Add(dishCard);
             }
+            int? total = result.pageInfo.total;
+            int totalPages = (int)Math.Ceiling((double)total/pageSize);
+            cboPage.Items.Clear();
+            for(int i = 1; i <= totalPages; i++)
+            {
+                cboPage.Items.Add(i.ToString());
+            }
+            cboPage.SelectedIndex = 0;
         }
 
        
 
-        private void btnOpenLogin_Click(object? sender, EventArgs e)
+        private async void btnOpenLogin_Click(object? sender, EventArgs e)
         {
             // TODO: Mở LoginForm để đăng nhập lấy JWT token
             using (LoginForm logForm = new LoginForm())
@@ -115,11 +125,12 @@ namespace NetLabUI.Lab4.Bai7
                     //Update UI 
                    UpdateAuthUI(true, logForm.username);
                     accessToken = logForm.AccessToken;
+                    await LoadDishesAsync();
                 }
             }
         }
 
-        private void btnOpenSignUp_Click(object? sender, EventArgs e)
+        private async void btnOpenSignUp_Click(object? sender, EventArgs e)
         {
             // TODO: Mở SignUpForm để tạo tài khoản mới
             using (SignUpForm sUF = new SignUpForm())
@@ -133,6 +144,7 @@ namespace NetLabUI.Lab4.Bai7
                             //Update Login Status
                             UpdateAuthUI(true, lgF.username);
                             accessToken = lgF.AccessToken;
+                            await LoadDishesAsync();
                         }
                     }
                 }

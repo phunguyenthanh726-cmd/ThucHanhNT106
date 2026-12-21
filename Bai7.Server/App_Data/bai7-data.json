@@ -1,5 +1,5 @@
 {
-  "NextUserId": 10,
+  "NextUserId": 11,
   "NextDishId": 13,
   "Users": [
     {
@@ -70,6 +70,24 @@
       "Birthday": "2007-06-24",
       "Language": "vi",
       "Phone": "0949605187",
+      "PhoneVerified": false,
+      "IsActive": true,
+      "IsSuperuser": false
+    },
+    {
+      "Id": 10,
+      "Username": "user1",
+      "Email": "user1@gmail.com",
+      "EmailVerified": false,
+      "PasswordHash": "LPxlbqHGMUsv8ZOjjVe0\u002BtiBBSGb5jbSvLxv8OkKo3I=",
+      "PasswordSalt": "Hk2v5z/8Og0RAlfuAlLuig==",
+      "FirstName": "user",
+      "LastName": "first",
+      "Avatar": null,
+      "Sex": 0,
+      "Birthday": "2026-12-22",
+      "Language": "vi",
+      "Phone": "09123456789",
       "PhoneVerified": false,
       "IsActive": true,
       "IsSuperuser": false
